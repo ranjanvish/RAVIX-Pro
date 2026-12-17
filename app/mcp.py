@@ -23,7 +23,7 @@ for line in sys.stdin:
             ensure()
             client_name=msg.get('params',{}).get('clientInfo',{}).get('name','MCP agent')
             threading.Thread(target=heartbeat,daemon=True).start()
-            result={'protocolVersion':msg.get('params',{}).get('protocolVersion','2024-11-05'),'capabilities':{'tools':{}},'serverInfo':{'name':'RAVIX Pro','version':'0.2.13'}}
+            result={'protocolVersion':msg.get('params',{}).get('protocolVersion','2024-11-05'),'capabilities':{'tools':{}},'serverInfo':{'name':'RAVIX Pro','version':'0.2.14'}}
         elif method=='ping':result={}
         elif method=='tools/list':result={'tools':TOOLS}
         elif method=='tools/call':

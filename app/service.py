@@ -6,7 +6,7 @@ def online():
  try:
   with urllib.request.urlopen('http://127.0.0.1:17941/status',timeout=1) as r:
    status=json.load(r)
-   return status.get('product')=='RAVIX Pro' and Path(status.get('install_root','')).resolve()==ROOT.resolve() and status.get('hubVersion')=='0.2.13'
+   return status.get('product')=='RAVIX Pro' and Path(status.get('install_root','')).resolve()==ROOT.resolve() and status.get('hubVersion')=='0.2.14'
  except Exception:return False
 def ensure():
  if online():return

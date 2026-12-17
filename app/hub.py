@@ -75,7 +75,7 @@ class Handler(BaseHTTPRequestHandler):
                 while time.monotonic()<deadline and not any(j['status']=='queued' and 'prompt' in j for j in jobs.values()):time.sleep(.1)
             with lock:
                 if path=='/api/status':
-                    result={'name':'RAVIX Pro','port':PORT,'agents':[v for v in agents.values() if time.time()-v['seen']<20],'version':'0.2.13','modules':{m:{**presence.get(m,{}),'connected':time.time()-presence.get(m,{}).get('seen',0)<15} for m in ('flow','studio')},'jobs':list(jobs.values())[-30:],'eye':eye}
+                    result={'name':'RAVIX Pro','port':PORT,'agents':[v for v in agents.values() if time.time()-v['seen']<20],'version':'0.2.14','modules':{m:{**presence.get(m,{}),'connected':time.time()-presence.get(m,{}).get('seen',0)<15} for m in ('flow','studio')},'jobs':list(jobs.values())[-30:],'eye':eye}
                     try:
                         speech=features.speech_status();result['modules']['speech']={'connected':speech.get('extension_connected',False),'client':speech.get('client',{})}
                     except Exception:result['modules']['speech']={'connected':False}
@@ -113,7 +113,10 @@ class Handler(BaseHTTPRequestHandler):
                     ident=data['command_id'];jobs[ident].update(result=data,status='completed' if data.get('ok',False) else 'needs_review');eye['studio']=data;save();return self.reply({'ok':True})
                 if path=='/ravix_bin_sync':
                     presence['studio']={'seen':time.time()};eye['studio']=data;return self.reply({'ok':True})
-                if path=='/status':return self.reply({'ok':True,'hubVersion':'0.2.13','product':'RAVIX Pro','install_root':str(ROOT),'pid':os.getpid(),'state_root':str(STATE)})
+                if path=='/status':
+                    current=presence.get('flow',{})
+                    tab=time.time()-current.get('seen',0)<15 and current.get('flowTab') is True
+                    return self.reply({'ok':True,'ready':True,'flowTab':tab,'hubVersion':'0.2.14','product':'RAVIX Pro','install_root':str(ROOT),'pid':os.getpid(),'state_root':str(STATE)})
                 return self.reply({'ok':False,'error':'Unsupported endpoint: '+path},404)
         except Exception as e:self.reply({'ok':False,'error':str(e)},400)
 

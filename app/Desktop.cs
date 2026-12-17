@@ -4,8 +4,8 @@ using System.Diagnostics;
 using System.Windows.Forms;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
-[assembly:System.Reflection.AssemblyVersion("0.2.13")]
-[assembly:System.Reflection.AssemblyFileVersion("0.2.13")]
+[assembly:System.Reflection.AssemblyVersion("0.2.14")]
+[assembly:System.Reflection.AssemblyFileVersion("0.2.14")]
 class Desktop {
  [STAThread] static void Main(){
   Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
