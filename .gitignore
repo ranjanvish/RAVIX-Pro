@@ -1,0 +1,12 @@
+runtime/
+*.dll
+*.exe
+*.pyc
+__pycache__/
+Important/
+state/
+*.zip
+*.sqlite*
+*.pfx
+*.key
+.env*

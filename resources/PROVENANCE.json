@@ -1,0 +1,20 @@
+{
+  "source": "local RAVIX source snapshot 10.0.147 plus release fixes",
+  "modules": [
+    "FlowControl",
+    "Flow extension",
+    "Speech extension and bridge",
+    "Studio CEP/JSX",
+    "Premiere command catalog",
+    "PremiereTimelineWorkflow"
+  ],
+  "excluded": [
+    "HyperFrames",
+    "WhisperX",
+    "MetadataCleaner",
+    "Video Creator",
+    "Beast",
+    "general desktop automation"
+  ],
+  "github_accessed": false
+}

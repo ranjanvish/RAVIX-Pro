@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ravix_pro": {
+      "command": "%USERPROFILE%\\AppData\\Local\\Programs\\RAVIX Pro\\runtime\\python.exe",
+      "args": [
+        "%USERPROFILE%\\AppData\\Local\\Programs\\RAVIX Pro\\app\\mcp.py"
+      ]
+    }
+  }
+}
